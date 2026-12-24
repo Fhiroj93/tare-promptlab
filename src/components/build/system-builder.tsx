@@ -10,11 +10,13 @@ import { Finished } from "./finished";
 
 function BlockCard({ block, value, onChange }: { block: Block; value: string; onChange: (text: string) => void }) {
   const id = useId();
-  const { weighing } = useWeighing(value);
+  const { count } = useWeighing(value).weighing;
+  // Zero means that the tokenizer is still on its way.
+  const weight = count ? `${count} ${count === 1 ? "token" : "tokens"}` : "weighing";
   return (
     <li className="block" data-filled={value.trim() ? true : undefined}>
       <label htmlFor={id}>
-        {block.question} <span>{value.trim() ? `${weighing.count} tokens` : "not used"}</span>
+        {block.question} <span>{value.trim() ? weight : "not used"}</span>
       </label>
       <textarea id={id} value={value} rows={Math.min(8, Math.max(1, value.split("\n").length + Math.floor(value.length / 90)))} onChange={(event) => onChange(event.target.value)} spellCheck={false} />
       <p className="block-more">

@@ -387,7 +387,7 @@ button.rail-link {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 999px) {
   .rail {
     flex-wrap: wrap;
     gap: 0;
@@ -430,5 +430,12 @@ button.rail-link {
     inset: 2.5px;
     border-width: 1px;
     border-radius: 7px;
+  }
+}
+/* Six tags on a small phone share the row. Some systems draw small letters wider, so nothing here may depend on a few pixels. */
+@media (max-width: 480px) {
+  .tag {
+    flex: 1 1 auto;
+    padding-inline: 1px;
   }
 }

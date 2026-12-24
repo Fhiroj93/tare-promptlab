@@ -34,16 +34,21 @@
   gap: clamp(8px, 1.4vw, 22px);
   padding-top: 10px;
 }
+/* They share the row by their weight, so the row is never wider than its column. */
 .weights li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: calc(40 + var(--most)) 1 0;
   justify-items: center;
+  min-width: 0;
+  max-width: calc(68px + var(--most) * 1.7px);
   gap: 6px;
-  font-size: 15px;
+  font-size: clamp(13px, 3.9vw, 15px);
   font-weight: 600;
   text-align: center;
 }
 .weights li svg {
-  width: calc(clamp(38px, 4.4vw, 68px) + var(--most) * clamp(0.7px, 0.11vw, 1.7px));
+  width: 100%;
   overflow: visible;
 }
 .weights li > span {
@@ -52,7 +57,8 @@
   border-top: 5px solid var(--ink);
 }
 .weights b {
-  font: 400 20px var(--font-shop), serif;
+  display: block;
+  font: 400 20px / 1.15 var(--font-shop), serif;
 }
 .weight-hollow {
   fill: none;
@@ -213,16 +219,6 @@
   .improve {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
-  /* The score stands next to its weights. */
-  .improve-score {
-    grid-template-columns: auto 1fr;
-    align-items: end;
-    gap: 28px;
-  }
-  .score span {
-    display: block;
-    margin-top: 10px;
-  }
   .improve > :nth-child(odd) {
     margin-right: 0;
   }
@@ -232,6 +228,27 @@
   .improve > .rewrite {
     grid-column: 1 / -1;
     margin: 24px 0 0;
+  }
+}
+/* From here on there is room for the score next to its weights. */
+@media (min-width: 1180px) {
+  .improve-score {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(18px, 1.9vw, 34px);
+  }
+  .score b {
+    font-size: clamp(76px, 6.4vw, 150px);
+  }
+  .score span {
+    display: block;
+    margin-top: 10px;
+  }
+  .weights {
+    gap: clamp(8px, 0.9vw, 22px);
+  }
+  .weights li {
+    font-size: clamp(13px, 1.04vw, 15px);
   }
 }
 @media (pointer: coarse) {

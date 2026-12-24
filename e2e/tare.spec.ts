@@ -7,7 +7,12 @@ const PATHS = [...tabs.map((tab) => tab.href), ...smallPages, "/nothing-here"];
 // Next keeps the pages a visitor has left in the document, hidden. The tests only look at what can be seen.
 const field = (page: Page, name: string) => page.getByLabel(name, { exact: true }).filter({ visible: true });
 const weightOn = (page: Page) => page.locator(".scale-weight").filter({ visible: true });
-const openTab = (page: Page, name: string) => page.getByRole("navigation", { name: "Tools" }).getByRole("link", { name }).click();
+async function openTab(page: Page, name: string) {
+  const tab = page.getByRole("navigation", { name: "Tools" }).getByRole("link", { name });
+  await tab.click();
+  // The page before it stays in the document, so wait until the new one is really open.
+  await expect(tab).toHaveAttribute("aria-current", "page");
+}
 
 /** Plays Google: the first answer fails, the next ones work. Nothing leaves this computer. */
 async function mockGemini(page: Page) {
@@ -122,7 +127,7 @@ test("the shutter closes for the night and stays closed", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
-test("every page is accessible in both themes and fits a small phone", async ({ page }) => {
+test("every page is accessible in both themes and fits phones and laptops", async ({ page }) => {
   test.setTimeout(400_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const problems: string[] = [];
@@ -134,10 +139,12 @@ test("every page is accessible in both themes and fits a small phone", async ({ 
       problems.push(...violations.map((item) => `${path} ${theme}: ${item.id} ${item.nodes[0].target}`));
       if (theme === "dark") continue;
       const { width, height } = page.viewportSize() ?? { width: 1280, height: 720 };
-      await page.setViewportSize({ width: 340, height: 700 });
-      // A busy computer needs a moment until everything has its new size.
-      const fits = page.waitForFunction(() => document.documentElement.scrollWidth <= 340, null, { timeout: 6000 });
-      if (!(await fits.then(() => true, () => false))) problems.push(`${path} does not fit on a phone of 340`);
+      for (const narrow of [340, 1024, 1440]) {
+        await page.setViewportSize({ width: narrow, height: 700 });
+        // A busy computer needs a moment until everything has its new size.
+        const fits = page.waitForFunction((most) => document.documentElement.scrollWidth <= most, narrow, { timeout: 6000 });
+        if (!(await fits.then(() => true, () => false))) problems.push(`${path} is wider than a window of ${narrow}`);
+      }
       await page.setViewportSize({ width, height });
     }
   }
