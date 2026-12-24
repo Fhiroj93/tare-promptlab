@@ -1,0 +1,186 @@
+.build {
+  display: grid;
+}
+.build-tabs {
+  display: flex;
+  gap: 10px 26px;
+  font: 400 clamp(19px, 2vw, 28px) var(--font-shop), serif;
+}
+.build-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration-thickness: 2px;
+}
+.build-tabs a[aria-current] {
+  text-decoration-thickness: 6px;
+}
+.build-blocks {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 0 var(--side);
+}
+.build-blocks ol {
+  display: grid;
+  gap: 10px;
+}
+.build-blocks .words-row {
+  align-items: center;
+}
+/* An empty block is a hollow mould. Filled, it is solid chocolate. */
+.block {
+  display: grid;
+  gap: 6px;
+  padding: 14px 18px 12px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+}
+.block[data-filled] {
+  border: 2px solid var(--body);
+  background: var(--body);
+  color: var(--body-line);
+}
+.block[data-filled] :focus-visible {
+  outline-color: var(--body-line);
+}
+.block > label {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font: 400 23px/1.2 var(--font-shop), serif;
+}
+.block > label span {
+  font: 500 15px/1.7 var(--font-plain), sans-serif;
+}
+.block textarea {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 0;
+  border-bottom: 2px solid currentColor;
+  background: none;
+  font: 400 16px/1.55 var(--font-mono), monospace;
+  resize: vertical;
+}
+.block-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.block-more:empty {
+  display: none;
+}
+.block-more .text-button {
+  min-height: 44px;
+}
+.finished {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: clamp(36px, 4vw, 60px) var(--side) 0;
+}
+.finished h2,
+.json-check h2 {
+  font-size: clamp(32px, 3vw, 48px);
+}
+.finished pre,
+.open-jar pre {
+  overflow: auto;
+  padding: 20px 22px;
+  background: var(--white);
+  color: var(--chocolate);
+  font: 400 15px/1.65 var(--font-mono), monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.finished > pre {
+  max-height: 60svh;
+}
+.finished details {
+  border-top: 2px solid var(--ink);
+}
+.finished summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.finished details pre {
+  max-height: 44svh;
+  margin-bottom: 12px;
+}
+.finished details .plate {
+  margin-bottom: 16px;
+}
+.json-field {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.json-wide,
+.json-last {
+  grid-column: 1 / -1;
+}
+.json-last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.json-last .text-button {
+  min-height: 44px;
+}
+.build-blocks > .plate {
+  justify-self: start;
+}
+.json-check {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+.json-check label {
+  font-weight: 600;
+}
+.json-check textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 400 15px/1.6 var(--font-mono), monospace;
+}
+.json-check ul {
+  display: grid;
+  gap: 4px;
+  padding-left: 20px;
+  list-style: square;
+}
+@media (min-width: 1000px) {
+  .build {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 4vw, 72px);
+  }
+  .build > .page-head {
+    grid-column: 1 / -1;
+  }
+  .build-blocks {
+    padding-right: 0;
+  }
+  .finished {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: calc(100svh - 84px);
+    padding: 22px var(--side) 22px 0;
+    overflow: auto;
+  }
+  .finished > pre {
+    max-height: calc(100svh - 330px);
+  }
+}

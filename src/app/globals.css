@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "../styles/shop.css" layer(components);
+@import "../styles/scale.css" layer(components);
+@import "../styles/weigh.css" layer(components);
+@import "../styles/window.css" layer(components);
+@import "../styles/strip.css" layer(components);
+@import "../styles/improve.css" layer(components);
+@import "../styles/compare.css" layer(components);
+@import "../styles/build.css" layer(components);
+@import "../styles/models.css" layer(components);
+@import "../styles/shelf.css" layer(components);
+@import "../styles/small.css" layer(components);
+
+/* The theme is a data attribute on <html>, set before the first paint. See src/lib/theme.ts */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Three colours: sky, chocolate and white enamel. Everything else is one of them, lighter or darker.
+ * By day the shop is sky with chocolate things in it. By night the shutter is down and it is the other way round.
+ * A part with the class "swap" always wears the other theme.
+ */
+:root {
+  --sky: #bfe3ff;
+  --chocolate: #3b2015;
+  --white: #ffffff;
+  --font-shop: var(--font-caprasimo);
+  --font-plain: var(--font-albert);
+  --font-mono: var(--font-dm-mono);
+  /* One swing past the end and back. */
+  --swing: linear(0, 0.42 14%, 0.86 27%, 1.08 40%, 1.115 47%, 1.06 60%, 0.992 74%, 0.985 81%, 1);
+  --rail: 84px;
+  --side: clamp(16px, 3.4vw, 64px);
+}
+/* On phones the tabs hang in a second row. */
+@media (max-width: 899px) {
+  :root {
+    --rail: 122px;
+  }
+}
+
+:root,
+[data-theme="dark"] .swap {
+  --wall: #bfe3ff;
+  --ink: #3b2015;
+  --soft: #64432f;
+  --tint: #dcf0ff;
+  --shade: #a3d2f6;
+  --plate: #ffffff;
+  --plate-ink: #3b2015;
+  --tile: #ffffff;
+  --tile-cut: #8ecaf6;
+  --tile-line: #3b2015;
+  --body: #3b2015;
+  --body-lit: #6a4230;
+  --body-line: #bfe3ff;
+  --inside: #22110a;
+  --box-1: #3b2015;
+  --box-2: #ffffff;
+  --box-3: #8ecaf6;
+  color: var(--ink);
+}
+
+[data-theme="dark"],
+.swap {
+  --wall: #21110a;
+  --ink: #bfe3ff;
+  --soft: #96bbd7;
+  --tint: #341c12;
+  --shade: #170b06;
+  --plate: #3b2015;
+  --plate-ink: #bfe3ff;
+  --tile: #4c2c1e;
+  --tile-cut: #75472f;
+  --tile-line: #96bbd7;
+  --body: #bfe3ff;
+  --body-lit: #ffffff;
+  --body-line: #3b2015;
+  --inside: #3b2015;
+  --box-1: #ffffff;
+  --box-2: #bfe3ff;
+  --box-3: #7d4e37;
+  color: var(--ink);
+}
+
+@layer base {
+  html {
+    background: var(--wall);
+    scroll-padding-top: 24px;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--wall);
+    color: var(--ink);
+    font: 400 17px/1.5 var(--font-plain), sans-serif;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  /* The closed shutter is the wall of the night. */
+  [data-theme="dark"] body {
+    background: var(--slats);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-shop), serif;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* It takes the focus from the skip link. A frame around the whole page would help nobody. */
+  #main {
+    outline: none;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--wall);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+:root {
+  --slats: repeating-linear-gradient(#2d190f 0 2px, #26140c 2px 40px, #150a05 40px 44px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

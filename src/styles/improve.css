@@ -1,0 +1,241 @@
+.improve {
+  --paper: 62svh;
+  display: grid;
+  gap: 26px clamp(28px, 5vw, 90px);
+  padding: clamp(22px, 2.6vw, 42px) 0 0;
+}
+.improve > * {
+  margin-inline: var(--side);
+}
+.improve-head {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.improve-head p {
+  max-width: 58ch;
+  font-size: clamp(17px, 1.3vw, 19px);
+}
+.improve-score {
+  display: grid;
+  gap: 8px;
+}
+.score b {
+  font: 400 clamp(84px, 9vw, 150px) / 0.8 var(--font-shop), serif;
+  letter-spacing: -0.03em;
+}
+.score span {
+  font: 400 24px var(--font-shop), serif;
+}
+/* A set of weights on their board, from heavy to light. */
+.weights {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(8px, 1.4vw, 22px);
+  padding-top: 10px;
+}
+.weights li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.weights li svg {
+  width: calc(clamp(38px, 4.4vw, 68px) + var(--most) * clamp(0.7px, 0.11vw, 1.7px));
+  overflow: visible;
+}
+.weights li > span {
+  width: 100%;
+  padding-top: 6px;
+  border-top: 5px solid var(--ink);
+}
+.weights b {
+  font: 400 20px var(--font-shop), serif;
+}
+.weight-hollow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.weight-solid {
+  fill: var(--ink);
+  clip-path: inset(calc((1 - var(--kept)) * 100%) 0 0 0);
+  transition: clip-path 0.7s var(--swing);
+}
+.weights[data-off] .weight-solid {
+  clip-path: inset(100% 0 0 0);
+}
+.improve-text .row {
+  margin-top: 16px;
+}
+.improve-text .paper-field {
+  min-height: 190px;
+}
+.improve-text [data-type="s"] {
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+.improve-notes {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.improve-notes h2 {
+  font-size: clamp(32px, 3vw, 48px);
+}
+.notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.notes li {
+  position: relative;
+  padding: 15px 18px 16px;
+  border-radius: 12px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  animation: hang 0.5s var(--swing);
+}
+.notes li::after {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border: 1.5px solid currentColor;
+  border-radius: 9px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.notes li[data-open] {
+  background: var(--ink);
+  color: var(--wall);
+}
+.notes h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font: 700 17px/1.35 var(--font-plain), sans-serif;
+  letter-spacing: 0;
+}
+.notes h3 span {
+  flex: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+.notes li p {
+  font-size: 16px;
+}
+.notes li div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.notes button {
+  min-height: 40px;
+  padding: 5px 13px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 650;
+  text-align: left;
+}
+.notes button:hover {
+  background: var(--plate-ink);
+  color: var(--plate);
+}
+.notes li[data-open] button:hover {
+  background: var(--wall);
+  color: var(--ink);
+}
+.notes :focus-visible {
+  outline-color: currentColor;
+}
+.improve > .rewrite {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: clamp(40px, 6vw, 88px) var(--side);
+  background: var(--body);
+  color: var(--body-line);
+}
+.rewrite > h2 {
+  font-size: clamp(38px, 5vw, 76px);
+}
+.rewrite .soft {
+  color: inherit;
+  opacity: 0.8;
+}
+.rewrite :focus-visible,
+.run :focus-visible {
+  outline-color: var(--body-line);
+}
+.rewrite-status:empty {
+  display: none;
+}
+.rewrite-result {
+  display: grid;
+  gap: 16px;
+  margin-top: 10px;
+}
+.rewrite-sum {
+  font: 400 clamp(22px, 2.2vw, 32px)/1.2 var(--font-shop), serif;
+}
+.rewrite-why {
+  display: grid;
+  gap: 6px;
+  max-width: 78ch;
+}
+/* Printed on a label, so that it is white by day and by night. */
+.diff {
+  max-height: 60svh;
+  padding: 20px 22px;
+  overflow: auto;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--chocolate);
+  font: 400 16px/1.7 var(--font-mono), monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff ins {
+  padding: 1px 2px;
+  border-radius: 4px;
+  background: var(--sky);
+  text-decoration: none;
+  box-decoration-break: clone;
+}
+.diff del {
+  color: #7c6153;
+  text-decoration-thickness: 1.5px;
+}
+@media (min-width: 1000px) {
+  .improve {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  /* The score stands next to its weights. */
+  .improve-score {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 28px;
+  }
+  .score span {
+    display: block;
+    margin-top: 10px;
+  }
+  .improve > :nth-child(odd) {
+    margin-right: 0;
+  }
+  .improve > :nth-child(even) {
+    margin-left: 0;
+  }
+  .improve > .rewrite {
+    grid-column: 1 / -1;
+    margin: 24px 0 0;
+  }
+}
+@media (pointer: coarse) {
+  .notes button {
+    min-height: 44px;
+  }
+}

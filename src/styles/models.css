@@ -1,0 +1,134 @@
+.use {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px 18px;
+  padding: 0 var(--side) 30px;
+}
+.use > p {
+  grid-column: 1 / -1;
+}
+.prices {
+  padding: clamp(24px, 3vw, 44px) var(--side) clamp(40px, 5vw, 70px);
+  border-top: 14px solid var(--white);
+  background: var(--body);
+  color: var(--body-line);
+}
+.prices :focus-visible {
+  outline-color: var(--body-line);
+}
+.prices table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.prices :is(td, th) {
+  padding: 13px 16px 13px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.prices thead th {
+  font-weight: 600;
+}
+.prices tbody tr {
+  border-top: 1.5px solid currentColor;
+}
+.prices tbody th {
+  width: 34%;
+  font-weight: 400;
+}
+.prices tbody th button {
+  display: block;
+  min-height: 32px;
+  font: 400 clamp(22px, 1.9vw, 29px)/1.1 var(--font-shop), serif;
+  text-align: left;
+}
+.prices tbody th button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
+}
+.prices small {
+  display: block;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.prices td {
+  padding-top: 17px;
+  font: 400 16px/1.4 var(--font-mono), monospace;
+}
+/* The chosen model lies on the scale: its row is lit. */
+.prices tr[data-chosen] {
+  background: var(--body-line);
+  color: var(--body);
+  box-shadow: -14px 0 0 var(--body-line), 14px 0 0 var(--body-line);
+}
+.prices tr[data-chosen] :focus-visible {
+  outline-color: var(--body);
+}
+.prices .bill {
+  width: 18%;
+  padding-top: 11px;
+  padding-right: 0;
+}
+.bill b {
+  font: 400 clamp(22px, 1.9vw, 29px)/1.2 var(--font-shop), serif;
+}
+.bill i {
+  display: block;
+  height: 8px;
+  margin-top: 4px;
+  background: currentColor;
+  transform: scaleX(max(0.004, var(--part)));
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--swing);
+}
+.prices .soft {
+  max-width: 80ch;
+  margin-top: 26px;
+  color: inherit;
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 899px) {
+  .use {
+    grid-template-columns: 1fr 1fr;
+  }
+  .prices thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .prices tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 12px;
+    padding: 16px 0;
+  }
+  .prices tbody th,
+  .prices .bill {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+  .prices :is(td, th),
+  .prices .bill {
+    padding: 0;
+  }
+  .prices td::before {
+    content: attr(data-label);
+    display: block;
+    font: 500 14px/1.4 var(--font-plain), sans-serif;
+  }
+  .prices .bill {
+    order: -1;
+  }
+  .prices tbody th {
+    order: -2;
+  }
+}

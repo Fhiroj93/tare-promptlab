@@ -1,0 +1,118 @@
+.shelf-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 18px;
+}
+.shelf-find .field {
+  flex: 0 1 420px;
+}
+.board-own {
+  display: grid;
+  gap: 16px;
+  margin-top: clamp(44px, 5vw, 80px);
+  padding: clamp(28px, 3.4vw, 52px) var(--side);
+  background: var(--tint);
+}
+.board-own h2,
+.shelf-row h2 {
+  font-size: clamp(32px, 3.6vw, 56px);
+}
+.keep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.keep .field {
+  flex: 1 1 260px;
+  max-width: 460px;
+}
+.shelf-row {
+  padding: clamp(30px, 3.4vw, 54px) var(--side) 0;
+}
+.page-head + .shelf-row {
+  padding-top: 0;
+}
+.shelf-none {
+  padding: 30px var(--side);
+}
+.jars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 17vw, 232px), 1fr));
+  row-gap: 26px;
+  margin-top: 18px;
+}
+/* The boards of neighbours touch, so every line of jars stands on one shelf. */
+.jars li {
+  display: grid;
+  align-items: end;
+  padding-inline: 8px;
+  border-bottom: 13px solid var(--body);
+}
+.jar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s var(--swing);
+}
+.jar::before {
+  content: "";
+  width: 52%;
+  height: 17px;
+  border-radius: 7px 7px 0 0;
+  background: var(--body);
+}
+.jar-glass {
+  position: relative;
+  width: min(100%, 196px);
+  aspect-ratio: 1 / 0.98;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 30px 30px 13px 13px;
+  background: var(--inside);
+}
+[data-theme="dark"] .jar-glass {
+  background: #2c170e;
+}
+.jar-glass i {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--fill) * 100%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='60'%3E%3Cg stroke='%233b2015' stroke-width='2'%3E%3Crect x='4' y='6' width='34' height='15' rx='4' fill='%23fff' transform='rotate(-14 21 13)'/%3E%3Crect x='42' y='9' width='27' height='15' rx='4' fill='%23bfe3ff' transform='rotate(19 55 16)'/%3E%3Crect x='9' y='36' width='22' height='15' rx='4' fill='%23bfe3ff' transform='rotate(24 20 43)'/%3E%3Crect x='34' y='37' width='36' height='15' rx='4' fill='%23fff' transform='rotate(-8 52 44)'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 74px 60px;
+}
+.jar-label {
+  position: absolute;
+  bottom: 13%;
+  display: grid;
+  width: min(86%, 176px);
+  padding: 7px 8px 8px;
+  border: 2px solid var(--chocolate);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--chocolate);
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+}
+.jar-label b {
+  font: 400 17px/1.08 var(--font-shop), serif;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .jar:hover {
+    transform: translateY(-9px) rotate(-2deg);
+  }
+}
+.jar:focus-visible {
+  outline-offset: -2px;
+}
+.open-jar {
+  width: min(760px, calc(100vw - 24px));
+}
+.open-jar pre {
+  max-height: 48svh;
+  margin-bottom: 12px;
+}
